@@ -1,0 +1,58 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoadMon – Pemantauan Kondisi Jalan</title>
+<meta name="theme-color" content="#1f6feb">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="/style.css">
+<style>[hidden]{display:none !important}</style></head>
+<body>
+<section id="login">
+  <form id="form-login">
+    <h1>RoadMon</h1>
+    <p>Sistem deteksi kondisi jalan</p>
+    <input id="email" type="email" placeholder="Email" required autocomplete="username">
+    <input id="password" type="password" placeholder="Kata sandi" required autocomplete="current-password">
+    <button type="submit">Masuk</button>
+    <small id="login-err"></small>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <header>
+    <strong>RoadMon</strong>
+    <span id="user"></span>
+    <span id="net" hidden>● offline</span>
+    <button id="install" hidden>Pasang aplikasi</button>
+    <button id="logout">Keluar</button>
+  </header>
+  <div class="cards">
+    <div><b id="c-titik">0</b><span>Titik kerusakan</span></div>
+    <div class="warn"><b id="c-parah">0</b><span>Lubang parah</span></div>
+    <div><b id="c-deteksi">0</b><span>Total deteksi</span></div>
+    <div><b id="c-node">-</b><span>Update node terakhir</span></div>
+  </div>
+  <div class="filters">
+    <select id="f-keparahan"><option value="">Semua keparahan</option><option value="ringan">Ringan</option><option value="sedang">Sedang</option><option value="parah">Parah</option></select>
+    <select id="f-status"><option value="">Semua status</option><option value="belum">Belum ditangani</option><option value="proses">Dalam proses</option><option value="selesai">Selesai</option></select>
+    <select id="f-jenis"><option value="">Semua jenis</option><option value="lubang">Lubang</option><option value="polisi_tidur">Polisi tidur</option><option value="bergelombang">Bergelombang</option></select>
+    <button id="export">Unduh CSV</button>
+  </div>
+  <div id="map"></div>
+  <div class="bawah">
+    <div class="box"><canvas id="chart"></canvas></div>
+    <div class="box" id="nodes"></div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" crossorigin=""></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" crossorigin=""></script>
+<script src="/app.js"></script>
+</body>
+</html>
+
